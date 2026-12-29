@@ -1,0 +1,10 @@
+method,share_of_miles,captured
+five_year,0.01,0.13054862258956343
+five_year,0.05,0.37167667773222035
+five_year,0.1,0.5400001250125859
+gbm_without_road_attributes,0.01,0.1309164709033357
+gbm_without_road_attributes,0.05,0.39069289958861975
+gbm_without_road_attributes,0.1,0.5683294750732332
+gradient_boosting,0.01,0.1341307158866799
+gradient_boosting,0.05,0.39444522594437514
+gradient_boosting,0.1,0.574325528397325

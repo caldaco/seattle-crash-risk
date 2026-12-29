@@ -10,6 +10,7 @@ FEATURES = [
     "injury_1y_per_mile", "injury_5y_per_mile", "ped_bike_5y_per_mile",
     "all_crashes_5y_per_mile", "neighbor_injury_5y_per_mile",
 ]
+ROAD_ATTRIBUTES = ["class_rank", "speed_limit", "surface_width_ft", "slope_pct", "one_way"]
 # Set once, before looking at any test result, and not tuned afterwards.
 GBM_PARAMS = dict(loss="poisson", learning_rate=0.05, max_iter=200, max_leaf_nodes=15,
                   min_samples_leaf=200, l2_regularization=1.0, early_stopping=False,
@@ -52,18 +53,19 @@ def add_rates(df):
     return df
 
 
-def fit_gbm(train):
+def fit_gbm(train, features=FEATURES):
     """Predict crashes per mile, weighting by miles. This is the same Poisson likelihood as
     modeling counts with street length as exposure."""
     train = add_rates(train)
     return HistGradientBoostingRegressor(**GBM_PARAMS).fit(
-        train[FEATURES], train.y / train.miles, sample_weight=train.miles)
+        train[features], train.y / train.miles, sample_weight=train.miles)
 
 
 def score_all(train, test):
     """Scores for one test year. `train` holds earlier target years only."""
     if len(train) and train.year.max() >= test.year.min():
         raise ValueError("training data must end before the test year")
+    history_only = [f for f in FEATURES if f not in ROAD_ATTRIBUTES]
     return pd.DataFrame({
         "random": np.zeros(len(test)),  # all tied: capture_share gives the expected random result
         "last_year": test.injury_1y / test.miles,
@@ -71,4 +73,7 @@ def score_all(train, test):
         "empirical_bayes": gamma_poisson_rate(
             test.injury_5y, test.miles * HISTORY_YEARS, test.road_class),
         "gradient_boosting": fit_gbm(train).predict(add_rates(test)[FEATURES]),
+        # Not a contender: shows how much the model relies on present-day street attributes.
+        "gbm_without_road_attributes": fit_gbm(train, history_only).predict(
+            add_rates(test)[history_only]),
     }, index=test.index)

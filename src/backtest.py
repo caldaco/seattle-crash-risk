@@ -102,6 +102,12 @@ def main():
         for v in VARIANTS for m in METHODS])
     sensitivity.to_csv(RESULTS / "sensitivity.csv", index=False)
 
+    ablation = pd.DataFrame([
+        {"method": m, "share_of_miles": s, "captured": pooled(main_years, m, s)}
+        for m in ("five_year", "gbm_without_road_attributes", "gradient_boosting") for s in SHARES])
+    ablation.to_csv(RESULTS / "ablation.csv", index=False)
+    print(ablation.round(4).to_string(index=False))
+
     miles = main_years[0].miles.sum()
     (RESULTS / "backtest_setup.json").write_text(json.dumps({
         "test_years": TEST_YEARS, "last_complete_year": LAST_YEAR, "segments": len(main_years[0]),
