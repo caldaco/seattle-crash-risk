@@ -1,0 +1,49 @@
+:root { --ink: #191919; --muted: #5c5c5c; --line: #dcdcd8; --blue: #2370cd; --hot: #f47230; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+#map { position: absolute; inset: 0; }
+#panel { position: absolute; z-index: 3; top: 12px; left: 12px; width: 330px; max-height: calc(100% - 24px); overflow-y: auto;
+  background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+h1 { font-size: 18px; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
+.figure { margin: 0 0 12px; }
+.figure strong { display: block; font-size: 38px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+#share { width: 100%; height: 28px; margin: 2px 0 8px; accent-color: var(--blue); }
+#miles { color: var(--muted); }
+fieldset { border: 0; padding: 0; margin: 8px 0 12px; }
+legend, #legend p:first-child { font-weight: 600; padding: 0; margin: 0 0 4px; }
+fieldset label { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+output { margin-left: auto; font-variant-numeric: tabular-nums; }
+#legend ul { list-style: none; margin: 0; padding: 0; }
+#legend li { display: flex; align-items: center; gap: 8px; }
+#legend i, .toggle i { width: 24px; height: 5px; border-radius: 2px; flex: none; }
+#legend p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+#legend p:first-child { color: var(--ink); font-size: 15px; }
+.toggle { display: flex; align-items: center; gap: 8px; min-height: 32px; margin-top: 8px; }
+.toggle i { background: var(--hot); height: 8px; }
+input[type=radio], input[type=checkbox] { width: 18px; height: 18px; margin: 0; accent-color: var(--blue); }
+.note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+a { color: #1b64be; }
+#more { display: none; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.maplibregl-popup-content { padding: 12px 14px; font: 14px/1.4 system-ui, sans-serif; border-radius: 8px; }
+.maplibregl-popup-content h2 { font-size: 15px; margin: 0 20px 6px 0; line-height: 1.25; }
+.maplibregl-popup-content dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 0; }
+.maplibregl-popup-content dt { color: var(--muted); }
+.maplibregl-popup-content dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.maplibregl-popup-close-button { width: 32px; height: 32px; font-size: 20px; }
+
+@media (max-width: 640px) {
+  #panel { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 72%; border-width: 1px 0 0;
+    border-radius: 12px 12px 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  h1 { font-size: 16px; margin-bottom: 4px; }
+  .figure { margin-bottom: 6px; }
+  .figure strong { display: inline; font-size: 28px; }
+  #share { height: 36px; margin-bottom: 4px; }
+  #more { display: block; width: 100%; min-height: 40px; background: #fff; border: 1px solid var(--line);
+    border-radius: 6px; font: inherit; color: var(--ink); }
+  #details { display: none; }
+  #details.open { display: block; }
+  fieldset label { min-height: 40px; }
+  .maplibregl-popup { z-index: 2; }
+  .maplibregl-popup-content { padding: 10px 12px; font-size: 13px; }
+}

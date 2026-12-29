@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seattle crash risk map</title>
+<meta name="description" content="If Seattle could treat only 5% of its street-miles, how many of next year's injury crashes would fall on them?">
+<link rel="icon" href="data:,">
+<link rel="preload" href="data/streets.geojson" as="fetch" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" role="application" aria-label="Map of Seattle streets colored by predicted crash risk"></div>
+<main id="panel">
+  <h1>Where will Seattle's injury crashes happen?</h1>
+  <p class="figure" aria-live="polite"><strong id="captured">&hellip;</strong> <span id="sentence">Loading streets</span></p>
+  <label for="share">Street-miles treated: <b id="share-label">5%</b> <span id="miles"></span></label>
+  <input id="share" type="range" min="0.5" max="20" step="0.5" value="5" disabled>
+  <button id="more" type="button" aria-expanded="false" aria-controls="details">Options and legend</button>
+  <div id="details">
+    <fieldset>
+      <legend>Rank streets by</legend>
+      <label><input type="radio" name="method" value="m" checked> Model <output data-method="m"></output></label>
+      <label><input type="radio" name="method" value="f"> Five-year crash count <output data-method="f"></output></label>
+      <label><input type="radio" name="method" value="l"> Last year's crash count <output data-method="l"></output></label>
+    </fieldset>
+    <div id="legend" aria-label="Legend">
+      <p>Street's place in the ranking</p>
+      <ul>
+        <li><i style="background:#0e3d7e"></i>Top 1% of street-miles</li>
+        <li><i style="background:#2370cd"></i>1&ndash;5%</li>
+        <li><i style="background:#519ced"></i>5&ndash;10%</li>
+        <li><i style="background:#9dc8f7"></i>10&ndash;20%</li>
+      </ul>
+      <p>Thick lines are treated at the current setting.</p>
+    </div>
+    <label class="toggle"><input type="checkbox" id="hot"> <i class="hot"></i>Show hot spots (Gi*, 2021&ndash;2025)</label>
+    <p class="note">Shows where crashes concentrate, not risk per driver: there is no traffic volume in this
+      data. The percentage counts crashes that happened on those streets, not crashes that would have been prevented.
+      <a href="https://github.com/caldaco/seattle-crash-risk">Method and code</a></p>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
