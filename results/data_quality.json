@@ -1,0 +1,117 @@
+{
+  "study_years": [
+    2013,
+    2025
+  ],
+  "injury_crashes": 36449,
+  "injury_crashes_assigned": 35877,
+  "match_rate": 0.9843068396938187,
+  "injury_outcomes": [
+    {
+      "outcome": "assigned",
+      "crashes": 35877
+    },
+    {
+      "outcome": "no location recorded",
+      "crashes": 357
+    },
+    {
+      "outcome": "freeway, trail or other out-of-scope street",
+      "crashes": 215
+    }
+  ],
+  "injury_by_place": [
+    {
+      "place": "intersection",
+      "crashes": 18485.000000001208
+    },
+    {
+      "place": "midblock",
+      "crashes": 17392.0
+    }
+  ],
+  "duplicates_removed": 120,
+  "assigned_crashes_all_severities": 132519,
+  "sum_of_weights": 132519.00000000064,
+  "sum_of_weights_arterial_rule": 132519.00000000058,
+  "midblock_agreement_with_city_key": 1.0,
+  "midblock_distance_ft": {
+    "p50": 1.0853284244990478e-05,
+    "p99": 3.6188323048751364e-05,
+    "max": 4.524278316717625e-05
+  },
+  "midblock_matched_by_cutoff_ft": {
+    "1": 85497,
+    "5": 85497,
+    "10": 85497,
+    "25": 85497,
+    "50": 85497
+  },
+  "intersection_match_method": [
+    {
+      "method": "key",
+      "crashes": 47887
+    }
+  ],
+  "legs_per_intersection_crash": [
+    {
+      "legs": 1,
+      "crashes": 134
+    },
+    {
+      "legs": 2,
+      "crashes": 883
+    },
+    {
+      "legs": 3,
+      "crashes": 10154
+    },
+    {
+      "legs": 4,
+      "crashes": 34391
+    },
+    {
+      "legs": 5,
+      "crashes": 1497
+    },
+    {
+      "legs": 6,
+      "crashes": 622
+    },
+    {
+      "legs": 7,
+      "crashes": 125
+    }
+  ],
+  "segments_in_scope": 23231,
+  "miles_in_scope": 1747.733131890542,
+  "segments_total": 23889,
+  "miles_total": 1911.1164165711134,
+  "miles_by_class": [
+    {
+      "road_class": "Local street",
+      "segments": 16657,
+      "miles": 1244.3128642040665
+    },
+    {
+      "road_class": "Principal arterial",
+      "segments": 2221,
+      "miles": 185.3766568864627
+    },
+    {
+      "road_class": "Minor arterial",
+      "segments": 2462,
+      "miles": 177.51699879615126
+    },
+    {
+      "road_class": "Collector arterial",
+      "segments": 1890,
+      "miles": 140.27015521828142
+    },
+    {
+      "road_class": "Other",
+      "segments": 1,
+      "miles": 0.25645678557585594
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "collisions": {
+    "source_url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Collisions_All_Years_(ACTIVE)/FeatureServer/0",
+    "layer_name": "Collisions_All Years",
+    "downloaded_utc": "2026-12-29 19:20",
+    "server_count": 264334,
+    "downloaded_count": 264334,
+    "sha256": "43ab00ed89cd0e963743d0c739aa9a5e6ee211e77eac0d5a717b961e0d46def6"
+  },
+  "streets": {
+    "source_url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Seattle_Streets_1/FeatureServer/0",
+    "layer_name": "Seattle Streets",
+    "downloaded_utc": "2026-12-29 19:20",
+    "server_count": 23889,
+    "downloaded_count": 23889,
+    "sha256": "c97debef12c261ff395f009072116adb7d610bfc4220740a871a479bbd9f95c5"
+  },
+  "hin2024": {
+    "source_url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Vision_Zero_High_Injury_Network_Score/FeatureServer/1",
+    "layer_name": "2024 High Injury Network Score",
+    "downloaded_utc": "2026-12-29 19:20",
+    "server_count": 184,
+    "downloaded_count": 184,
+    "sha256": "23d299e6ec3f3f366de0f75cb550ee66ae2358e499aba12ab5af3dc39f3fde28"
+  }
+}
