@@ -1,0 +1,21 @@
+variant,method,captured
+Main analysis,random,0.05000000000000001
+Main analysis,last_year,0.28475378994016415
+Main analysis,five_year,0.37167667773222035
+Main analysis,empirical_bayes,0.36656768358607933
+Main analysis,gradient_boosting,0.39444522594437514
+Intersection crashes go only to the biggest streets,random,0.05
+Intersection crashes go only to the biggest streets,last_year,0.3512262864409557
+Intersection crashes go only to the biggest streets,five_year,0.45371844161127234
+Intersection crashes go only to the biggest streets,empirical_bayes,0.456381370461303
+Intersection crashes go only to the biggest streets,gradient_boosting,0.46970526516229544
+Mid-block crashes only,random,0.05000000000000001
+Mid-block crashes only,last_year,0.2686949442034206
+Mid-block crashes only,five_year,0.37862412077543317
+Mid-block crashes only,empirical_bayes,0.40236347048129323
+Mid-block crashes only,gradient_boosting,0.4313855141551064
+Crash date only (ignores filing delays),random,0.05000000000000001
+Crash date only (ignores filing delays),last_year,0.298166880394697
+Crash date only (ignores filing delays),five_year,0.37350628191035223
+Crash date only (ignores filing delays),empirical_bayes,0.3689765800371596
+Crash date only (ignores filing delays),gradient_boosting,0.3972525865826719

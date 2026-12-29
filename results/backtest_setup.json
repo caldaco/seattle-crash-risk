@@ -1,0 +1,17 @@
+{
+  "test_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "last_complete_year": 2025,
+  "segments": 23231,
+  "miles": 1747.7331318905333,
+  "miles_treated_at_main_share": 87.38665659452667,
+  "injury_crashes_tested": 12847.999999247999,
+  "severe_crashes_tested": 1429.99999987,
+  "bootstrap_draws": 2000
+}

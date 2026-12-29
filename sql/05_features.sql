@@ -4,12 +4,14 @@
 --            history_years length of the look-back window
 -- History uses crash_year < target_year AND known_year < target_year, so nothing from the
 -- target year or later can enter. The target itself is limited by known_before.
+-- Sums are rounded because DuckDB adds in parallel: without it, 1/3 + 1/4 can differ in the last
+-- digit between runs and change how tied streets are ordered.
 WITH history AS (
     SELECT seg_id,
-        sum({injury}) FILTER (crash_year = getvariable('target_year') - 1) AS injury_1y,
-        sum({injury})            AS injury_5y,
-        sum(ped_bike_injury)     AS ped_bike_5y,
-        sum(all_crashes)         AS all_crashes_5y
+        round(sum({injury}) FILTER (crash_year = getvariable('target_year') - 1), 9) AS injury_1y,
+        round(sum({injury}), 9)        AS injury_5y,
+        round(sum(ped_bike_injury), 9) AS ped_bike_5y,
+        round(sum(all_crashes), 9)     AS all_crashes_5y
     FROM panel
     WHERE crash_year BETWEEN getvariable('target_year') - getvariable('history_years')
                          AND getvariable('target_year') - 1
@@ -18,7 +20,7 @@ WITH history AS (
     GROUP BY seg_id
 ),
 target AS (
-    SELECT seg_id, sum({injury}) AS y, sum(severe) AS y_severe
+    SELECT seg_id, round(sum({injury}), 9) AS y, round(sum(severe), 9) AS y_severe
     FROM panel
     WHERE crash_year = getvariable('target_year')
       AND {known} < getvariable('known_before')
@@ -27,7 +29,7 @@ target AS (
 ),
 around AS (
     SELECT n.seg_id,
-           sum(COALESCE(h.injury_5y, 0)) / sum(s.miles) AS neighbor_injury_5y_per_mile
+           round(sum(COALESCE(h.injury_5y, 0)) / sum(s.miles), 9) AS neighbor_injury_5y_per_mile
     FROM neighbors n
     JOIN segments s ON s.seg_id = n.neighbor_id
     LEFT JOIN history h ON h.seg_id = n.neighbor_id
