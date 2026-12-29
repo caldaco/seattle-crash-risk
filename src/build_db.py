@@ -26,11 +26,12 @@ def quality_report(con):
     span = f"BETWEEN {FIRST_YEAR} AND {LAST_YEAR}"
     assigned, total = one(f"SELECT count(*) FILTER (outcome = 'assigned'), count(*) "
                           f"FROM crash_status WHERE is_injury AND crash_year {span}")
-    weight = one("SELECT sum(weight), sum(weight_arterial), count(DISTINCT crash_id) FROM assignments")
+    weight = one("SELECT round(sum(weight), 6), round(sum(weight_arterial), 6), "
+                 "count(DISTINCT crash_id) FROM assignments")
     agree, n_mid = one("SELECT count(*) FILTER (seg_id = city_seg_key), count(*) FROM midblock_match")
     removed = one(f"SELECT (SELECT count(*) FROM crashes_all WHERE year(crash_date) >= {FIRST_YEAR})"
                   " - (SELECT count(*) FROM crashes)")[0]
-    miles, n_seg = one("SELECT sum(miles), count(*) FROM segments WHERE in_scope")
+    miles, n_seg = one("SELECT round(sum(miles), 6), count(*) FROM segments WHERE in_scope")
     return {
         "study_years": [FIRST_YEAR, LAST_YEAR],
         "injury_crashes": total,
@@ -38,7 +39,7 @@ def quality_report(con):
         "match_rate": assigned / total,
         "injury_outcomes": rows(f"SELECT outcome, count(*) AS crashes FROM crash_status "
                                 f"WHERE is_injury AND crash_year {span} GROUP BY 1 ORDER BY 2 DESC"),
-        "injury_by_place": rows(f"SELECT place, sum(a.weight) AS crashes FROM assignments a "
+        "injury_by_place": rows(f"SELECT place, round(sum(a.weight), 6) AS crashes FROM assignments a "
                                 f"JOIN crashes c USING (crash_id) WHERE is_injury AND "
                                 f"year(crash_date) {span} GROUP BY 1 ORDER BY 1"),
         "duplicates_removed": removed,
@@ -47,8 +48,8 @@ def quality_report(con):
         "sum_of_weights_arterial_rule": weight[1],
         "midblock_agreement_with_city_key": agree / n_mid,
         "midblock_distance_ft": rows(
-            "SELECT quantile_cont(dist_ft, 0.5) AS p50, quantile_cont(dist_ft, 0.99) AS p99, "
-            "max(dist_ft) AS max FROM midblock_match")[0],
+            "SELECT round(quantile_cont(dist_ft, 0.5), 3) AS p50, round(quantile_cont(dist_ft, 0.99), 3) "
+            "AS p99, round(max(dist_ft), 3) AS max FROM midblock_match")[0],
         "midblock_matched_by_cutoff_ft": {
             str(ft): one(f"SELECT count(*) FROM midblock_match WHERE dist_ft <= {ft}")[0]
             for ft in (1, 5, 10, 25, 50)},
@@ -59,8 +60,8 @@ def quality_report(con):
             "WHERE place = 'intersection' GROUP BY crash_id) GROUP BY 1 ORDER BY 1"),
         "segments_in_scope": n_seg, "miles_in_scope": miles,
         "segments_total": one("SELECT count(*) FROM segments")[0],
-        "miles_total": one("SELECT sum(miles) FROM segments")[0],
-        "miles_by_class": rows("SELECT road_class, count(*) AS segments, sum(miles) AS miles "
+        "miles_total": one("SELECT round(sum(miles), 6) FROM segments")[0],
+        "miles_by_class": rows("SELECT road_class, count(*) AS segments, round(sum(miles), 6) AS miles "
                                "FROM segments WHERE in_scope GROUP BY 1 ORDER BY 3 DESC"),
     }
 

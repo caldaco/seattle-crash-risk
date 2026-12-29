@@ -1,0 +1,45 @@
+{
+  "years": [
+    2021,
+    2025
+  ],
+  "moran": {
+    "network_all_crashes": {
+      "I": 0.5268722943621205,
+      "expected_I": -4.304778303917348e-05,
+      "z_permutation": 115.74924848942706,
+      "p_permutation": 0.001,
+      "mean_neighbors": 4.824157375920107,
+      "segments_without_neighbors": 28
+    },
+    "network_midblock_only": {
+      "I": 0.2707534617557524,
+      "expected_I": -4.304778303917348e-05,
+      "z_permutation": 59.92208448975184,
+      "p_permutation": 0.001,
+      "mean_neighbors": 4.824157375920107,
+      "segments_without_neighbors": 28
+    },
+    "quarter_mile_midblock_only": {
+      "I": 0.08819521574785401,
+      "expected_I": -4.304778303917348e-05,
+      "z_permutation": 72.20861531843533,
+      "p_permutation": 0.001,
+      "mean_neighbors": 64.93323576255865,
+      "segments_without_neighbors": 6
+    }
+  },
+  "gi_star": {
+    "band_ft": 1320.0,
+    "permutations": 999,
+    "fdr_alpha": 0.05,
+    "segments_tested": 23231,
+    "isolated_segments_set_to_not_hot": 6,
+    "largest_p_called_hot": 0.007000000216066837,
+    "hot_without_correction": 4532,
+    "hot_after_fdr": 3359,
+    "hot_share_of_miles": 0.13552577408010377,
+    "hot_share_of_injury_crashes": 0.44805307080864365,
+    "median_neighbors_in_band": 63.0
+  }
+}
